@@ -1,0 +1,236 @@
+/* Hero Section */
+.hero {
+    background: var(--color-white);
+    padding: 60px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-base);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--color-text-light);
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+/* Features Section */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.feature-card {
+    background: var(--color-white);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: var(--color-primary);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Preview Section */
+.preview-section {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-base);
+    margin-bottom: 40px;
+}
+
+.preview-section h2 {
+    color: var(--color-primary);
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.preview-section .subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.recipe-card {
+    border: 2px solid var(--color-secondary-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: var(--color-white);
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-recipe);
+    border-color: var(--color-primary);
+}
+
+.recipe-image {
+    width: 100%;
+    height: 200px;
+    background: var(--color-background) ;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.recipe-content {
+    padding: 20px;
+}
+
+.recipe-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var( --color-text-dark) ;
+    margin-bottom: 12px;
+}
+
+.recipe-ingredients {
+    font-size: 14px;
+    color: var(--color-text-light);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.recipe-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-sm {
+    padding: 10px 15px;
+    font-size: 14px;
+    flex: 1;
+}
+
+.view-all {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Stats Section */
+.stats {
+    background: var(--color-white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-base);
+    margin-bottom: 40px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+/* CTA Banner */
+.cta-banner {
+    background: var(--color-background);
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    color: var(--color-white)
+}
+
+.cta-banner h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.cta-banner p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+}
+
+.recipe-actions a {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+}

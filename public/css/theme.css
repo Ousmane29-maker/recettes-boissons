@@ -1,0 +1,30 @@
+:root {
+    /* Couleurs du Thème */
+    --color-primary: #667eea; /* Bleu-violet */
+    --color-primary-dark: #5568d3; /* Bleu-violet foncé (pour les hover) */
+    --color-secondary: #f0f0f0; /* Gris clair */
+    --color-secondary-dark: #e0e0e0; /* Gris moyen */
+    --color-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --color-text-dark: #333;
+    --color-text-light: #666;
+    --color-white: white;
+    --color-white-hover: #f8f9fa;
+    
+
+    /* Ombres (Box Shadows) */
+    --shadow-base: 0 10px 30px rgba(0,0,0,0.2);
+    --shadow-hover: 0 15px 40px rgba(0,0,0,0.3);
+    --shadow-recipe: 0 10px 25px rgba(0,0,0,0.15);
+
+    /* --- Espacements (Spacing) --- */
+    --spacing-xs: 10px;    /* Petit espacement (utilisé pour les paddings des boutons) */
+    --spacing-sm: 15px;    /* Espacement moyen (marges internes) */
+    --spacing-md: 20px;    /* Grand espacement (paddings de sections) */
+    --spacing-lg: 30px;    /* Très grand espacement (gap de grille) */
+    --spacing-xl: 40px;    /* Maximum (marges entre les grandes sections) */
+
+    /* --- Rayons (Border Radius) --- */
+    --radius-base: 8px;     /* Rayon par défaut (pour les boutons, champs de formulaire) */
+    --radius-lg: 15px;      /* Grand rayon (pour les cartes et les sections principales) */
+}
+
