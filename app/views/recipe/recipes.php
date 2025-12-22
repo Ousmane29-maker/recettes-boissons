@@ -34,7 +34,7 @@
                                 <img src="<?= BASE_URL . PHOTOS_PATH . $recipe['photo'] ?>" 
                                      alt="<?= htmlspecialchars($recipe['title']) ?>">
                             <?php else: ?>
-                                <span style="font-size: 60px;">🍹</span>
+                                <img src="<?= 'https://placehold.co/500x300?text=...' ?>" alt="Photo">
                             <?php endif; ?>
                         </div>
                         <div class="recipe-content">
@@ -43,10 +43,9 @@
                                 <?= htmlspecialchars(substr($recipe['ingredients'], 0, 100)) ?>...
                             </p>
                             <div class="recipe-actions">
-                                <a href="index.php?page=recipe&action=detail&id=<?= $recipe['recipe_id'] ?>" 
-                                   class="btn btn-primary btn-sm">
+                                <button class="show-recipe btn btn-primary btn-sm" data-recipe-id="<?= $recipe['recipe_id'] ?>" >
                                     Voir la recette
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -60,8 +59,11 @@
                 </div>
             <?php endif; ?>
         </div>
+        
     </div>
     
 </div>
+<!-- Container pour l'affichage en details d'une recette -->
+<div class="recipe-detail-container" style="display: none;"></div>
 
 </section>

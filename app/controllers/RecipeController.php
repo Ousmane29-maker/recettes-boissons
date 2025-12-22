@@ -2,6 +2,10 @@
 /**
  * Controller de la page des recettes
  */
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 class RecipeController extends Controller{
 
         /**
@@ -17,7 +21,7 @@ class RecipeController extends Controller{
         * URL exemple :
         * - index.php?page=recipe&action=list
         * - index.php?page=recipe&action=list&path=1-3-5
-        * 
+        *  
         * @param array $params Paramètres de la requête (incluant 'path' si présent)
         */
 
@@ -67,7 +71,6 @@ class RecipeController extends Controller{
         
         // Récupérer le food_id depuis la requête AJAX
         $foodId = $params['food_id'] ?? null;
-        
         if (!$foodId) {
             // Erreur : pas de food_id fourni
             header('Content-Type: application/json');
@@ -80,14 +83,33 @@ class RecipeController extends Controller{
         
         // Récupérer les sous-catégories depuis le Model
         $subCategories = $recipeModel->getSubCategories($foodId);
-        
         // Retourner en JSON
         header('Content-Type: application/json');
         echo json_encode([
             'success' => true,
             'subCategories' => $subCategories
         ]);
-        exit; // Important : arrêter l'exécution
+        exit;
+    }
+
+    /**
+     * AJAX : Récupère les détails d'une recette
+     * Affiche une vue partielle
+     */
+    public function getRecipeDetail($params = []){
+        $recipeId = $params['recipe_id'] ?? null;
+        require_once MODELS_PATH . '/RecipeModel.php';
+        $recipeModel = new RecipeModel();
+        $recipe = $recipeModel->getRecipeById($recipeId);
+        
+        if (!$recipe) {
+            http_response_code(404);
+            echo 'Recette non trouvée';
+            return;
+        }
+        $this->renderPartial('recipe/recipeDetail', [
+            'recipe' => $recipe
+        ]);
     }
 }
 

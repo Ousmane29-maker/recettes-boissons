@@ -291,3 +291,71 @@
     color: #666;
     font-size: 16px;
 }
+
+.recipe-detail-container {
+    /* Garde tes propriétés actuelles */
+    display: none; 
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 30px; /* Un peu plus d'espace */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+    max-width: 900px; /* Fixer une largeur max pour le confort visuel */
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+
+    
+}
+
+
+.recipe-detail-card {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    align-items: stretch; /* Garde les deux colonnes à la même hauteur */
+}
+
+/* La partie texte (droite) */
+.recipe-detail-content {
+    flex: 2;
+    display: flex;       
+    flex-direction: column; 
+    justify-content: center; 
+    padding: 20px 0;         
+}
+
+.recipe-detail-content ul {
+    list-style-type: none; 
+    padding: 0;
+    margin: 5px 0; 
+}
+/* La partie image (droite) */
+.recipe-detail-image {
+    flex: 1;
+    min-width: 300px;
+    height: 450px;
+}
+
+.recipe-detail-image img {
+    width: 100%;
+    height: 100%;            /* Prend toute la hauteur disponible */
+    object-fit: cover; 
+    border-radius: 8px;
+    display: block;
+}
+
+.add-cancel-favorite {
+    display: block;       
+    margin-left: auto;    
+    margin-right: auto;  
+    margin-top: 30px;    
+}
+
+.close-recipe-detail{
+    margin-bottom: 30px;
+}

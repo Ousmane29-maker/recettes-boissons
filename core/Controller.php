@@ -52,6 +52,26 @@ class Controller {
             require_once VIEWS_PATH . '/layouts/footer.php';
         }
     }
+
+    /**
+     * Charge et affiche une vue partielle (sans header/footer)
+     * 
+     * PRINCIPE :
+     * Utile pour les réponses AJAX
+     * 
+     * @param string $view Le chemin de la vue partielle (sans .php)
+     *                    
+     * @param array $data Les données à passer à la vue partielle
+     */
+    protected function renderPartial($view, $data = []) {
+        extract($data);
+        $viewFile = VIEWS_PATH . '/' . $view . '.php';
+        // Vérifier que le fichier de vue existe
+        if (!file_exists($viewFile)) {
+            throw new Exception("La vue '$view' n'existe pas.");
+        }
+        require_once $viewFile;
+    }
     
     /**
      * Redirige vers une autre page

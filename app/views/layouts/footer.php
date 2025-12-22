@@ -4,7 +4,10 @@
     <footer>
         <p>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?>. Tous droits réservés.</p>
     </footer>
-    
+
+    <script src="<?= BASE_URL ?>js/breadcrumb.js" defer></script>
+    <script src="<?= BASE_URL ?>js/showRecipeDetail.js" defer></script>
+
     
 </body>
 </html>

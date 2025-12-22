@@ -82,8 +82,7 @@
                             ?>
                                 <img class="recipe-image" src="<?php echo PHOTOS_PATH . $recipe['photo']; ?>" alt="<?php echo htmlspecialchars($recipe['title']); ?>">
                             <?php else: ?>
-                                <!-- Si l'image n'existe pas, afficher un emoji -->
-                                🍹
+                                <img src="<?= 'https://placehold.co/500x300?text=...' ?>" alt="Photo">
                             <?php endif; ?>
                         </div>
                         <div class="recipe-content">

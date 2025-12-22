@@ -70,6 +70,23 @@ class RecipeModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    /**
+     * Récupère les détails d'une recette par son ID.
+     * 
+     * @param int $recipeId ID de la recette.
+     * @return array|null Détails de la recette ou null si non trouvée.
+     */
+    public function getRecipeById(int $recipeId): ?array {
+        $stmt = $this->pdo->prepare("
+            SELECT recipe_id, title, ingredients, preparation, photo 
+            FROM RECIPE 
+            WHERE recipe_id = :id
+        ");
+        $stmt->execute([':id' => $recipeId]);
+        $recipe = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        return $recipe ?: null;
+    }
     
 
 /**
@@ -107,7 +124,7 @@ public function getBreadcrumbFromPath($pathArray) {
 }
 
 /**
- * Récupère les sous-catégories directes d'un aliment (sans COUNT)
+ * Récupère les sous-catégories directes d'un aliment
  */
 public function getSubCategories($foodId) {
     $stmt = $this->pdo->prepare("
