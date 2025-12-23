@@ -34,6 +34,6 @@
 </div>    
 
 </div>
-    <button class="add-cancel-favorite btn btn-primary btn-sm ">Ajouter en favoris</button>
+    <button class="add-cancel-favorite btn btn-primary btn-sm " data-recipe-id="<?= $recipe['recipe_id']?>">Ajouter en favoris</button>
 </div>
 

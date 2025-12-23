@@ -9,6 +9,8 @@
     --color-text-light: #666;
     --color-white: white;
     --color-white-hover: #f8f9fa;
+    --color-danger: #ff4757;      /* Rouge corail */
+    --color-danger-dark: #e84118; /* Rouge plus foncé pour le hover */
     
 
     /* Ombres (Box Shadows) */
