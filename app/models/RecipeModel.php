@@ -41,7 +41,7 @@ class RecipeModel {
         $placeholders = str_repeat('?,', count($titles) - 1) . '?';
         
         $sql = "
-            SELECT recipe_id, title, ingredients, photo 
+            SELECT recipe_id, title, ingredients, preparation, photo 
             FROM RECIPE 
             WHERE title IN ($placeholders)
             ORDER BY FIELD(title, $placeholders)
@@ -65,7 +65,7 @@ class RecipeModel {
      * @return array Tableau des recettes.
      */
     public function getAllRecipes(): array {
-        $sql = "SELECT recipe_id, title, ingredients, photo FROM RECIPE";
+        $sql = "SELECT recipe_id, title, ingredients, preparation, photo  FROM RECIPE";
         $stmt = $this->pdo->query($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -87,6 +87,30 @@ class RecipeModel {
         
         return $recipe ?: null;
     }
+
+    /**
+ * Récupère une liste de recettes par leurs identifiants (IDs)
+ * Utile pour afficher les favoris (LocalStorage ou BDD)
+ * * @param array $recipeIds Tableau d'entiers [1, 5, 12]
+ * @return array Tableau des recettes correspondantes
+ */
+public function getRecipesByIds(array $recipeIds): array {
+    if (empty($recipeIds)) {
+        return [];
+    }
+    
+    $recipeIds = array_map('intval', $recipeIds); // les ids en entier
+    $placeholders = implode(',', array_fill(0, count($recipeIds), '?'));
+    $sql = "
+        SELECT recipe_id, title, ingredients, preparation, photo  
+        FROM RECIPE 
+        WHERE recipe_id IN ($placeholders)
+        ORDER BY title ASC
+    ";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute($recipeIds);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
     
 
 /**

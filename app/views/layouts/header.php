@@ -7,10 +7,10 @@
     <title><?php echo APP_NAME; ?></title>
     
     <!-- CSS -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>css/themes.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/theme.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/base.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>css/layout.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>css/component.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/components.css">
     <?php if (isset($page_css_file)): ?>
         <link rel="stylesheet" href="<?= BASE_URL ?>css/<?= $page_css_file ?>">
     <?php endif; ?>
@@ -28,7 +28,7 @@
                 <a href="<?php echo BASE_URL; ?>index.php?page=recipe&action=list">Parcourir les recettes</a>
                 <a href="<?php echo BASE_URL; ?>index.php?page=search">Recherche avancée</a>
                 
-                <a class="btn-nav-fav" href="<?php echo BASE_URL; ?>index.php?page=user&action=favorites">
+                <a class="btn-nav-fav" href="<?php echo BASE_URL; ?>index.php?page=favorite&action=list">
                     Mes recettes préférées 
                     <span class="favorites-badge" style="display: none;"></span>
                 </a>

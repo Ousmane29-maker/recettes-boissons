@@ -55,6 +55,7 @@ class RecipeController extends Controller{
                 'currentFood' => $currentFood,
                 'breadcrumb' => $breadcrumb,
                 'currentPath' => $pathString,
+                'isFavoritePage' => false, 
                 'page_css_file' => 'recipes.css'
             ]);
         }

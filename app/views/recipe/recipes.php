@@ -1,24 +1,31 @@
 <?php
-/**
- * Vue : Liste des recettes avec filtrage par aliment
- */
-
- require_once VIEWS_PATH . '/layouts/brows.php'; // Inclure le layout de navigation
+    /**
+     * Vue : Liste des recettes (Standard ou Favoris)
+     */
+    // On n'inclut le layout de navigation QUE si ce n'est pas la page favoris
+    if (!$isFavoritePage) {
+        require_once VIEWS_PATH . '/layouts/brows.php'; 
+    }
 ?>
 
 <!-- Section des Recettes -->
 <div class="recipes-section">
         <div class="recipes-header">
-            <div>
-                <h1 class="recipes-title">
-                    <?php if ($currentFood): ?>
-                        Recettes avec <?= htmlspecialchars($currentFood['food_name']) ?>
-                    <?php else: ?>
-                        Toutes les recettes
-                    <?php endif; ?>
-                </h1>
-                <p class="recipes-count"><?= count($recipes) ?> recettes disponibles</p>
-            </div>
+        <div>
+            <h1 class="recipes-title">
+                <?php if ($isFavoritePage): ?>
+                    Mes Recettes Préférées
+                    <p class="recipes-count"><?= count($recipes) ?> recettes sauvegardées</p>
+                <?php elseif ($currentFood): ?>
+                    Recettes avec <?= htmlspecialchars($currentFood['food_name']) ?>
+                    <p class="recipes-count"><?= count($recipes) ?> recettes disponibles</p>
+                <?php else: ?>
+                    Toutes les recettes
+                    <p class="recipes-count"><?= count($recipes) ?> recettes disponibles</p>
+                <?php endif; ?>
+            </h1>
+            
+        </div>
         </div>
         
         <!-- Grille de recettes -->
@@ -32,15 +39,15 @@
                             if (file_exists($imagePath)): 
                             ?>
                                 <img src="<?= BASE_URL . PHOTOS_PATH . $recipe['photo'] ?>" 
-                                     alt="<?= htmlspecialchars($recipe['title']) ?>">
+                                     alt="<?= $recipe['title'] ?>">
                             <?php else: ?>
                                 <img src="<?= 'https://placehold.co/500x300?text=...' ?>" alt="Photo">
                             <?php endif; ?>
                         </div>
                         <div class="recipe-content">
-                            <h3 class="recipe-title"><?= htmlspecialchars($recipe['title']) ?></h3>
-                            <p class="recipe-ingredients">
-                                <?= htmlspecialchars(substr($recipe['ingredients'], 0, 100)) ?>...
+                            <h3 class="recipe-title"><?= $recipe['title'] ?></h3>
+                            <p class="recipe-preparation">
+                                <?= substr($recipe['preparation'], 0, 100) ?>...
                             </p>
                             <div class="recipe-actions">
                                 <button class="show-recipe btn btn-primary btn-sm" data-recipe-id="<?= $recipe['recipe_id'] ?>" >
@@ -55,7 +62,6 @@
                 <div class="empty-state">
                     <div class="empty-state-icon">🔍</div>
                     <h3>Aucune recette trouvée</h3>
-                    <p>Il n'y a pas de recettes pour cette catégorie.</p>
                 </div>
             <?php endif; ?>
         </div>

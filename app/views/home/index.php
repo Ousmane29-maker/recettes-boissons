@@ -87,14 +87,14 @@
                         </div>
                         <div class="recipe-content">
                             <h3 class="recipe-title"><?php echo htmlspecialchars($recipe['title']); ?></h3>
-                            <p class="recipe-ingredients">
-                                <strong>Ingrédients:</strong><br>
-                                <?php echo htmlspecialchars($recipe['ingredients']); ?>
+                            <p class="recipe-preparation">
+                                <strong>Préparation:</strong><br>
+                                <?= substr($recipe['preparation'], 0, 100) ?>...
                             </p>
                             <div class="recipe-actions">
-                                <a href="index.php?page=recipe&action=detail&id=<?php echo $recipe['recipe_id']; ?>" class="btn btn-primary btn-sm">
+                                <button class="show-recipe btn btn-primary btn-sm" data-recipe-id="<?= $recipe['recipe_id'] ?>" >
                                     Voir la recette
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -106,6 +106,10 @@
                     Voir toutes les recettes
                 </a>
             </div>
+
+            </div>
+            <!-- Container pour l'affichage en details d'une recette -->
+            <div class="recipe-detail-container" style="display: none;"> </div>
         </section>
         
         <!-- CTA Banner -->

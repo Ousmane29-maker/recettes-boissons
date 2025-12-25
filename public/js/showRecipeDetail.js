@@ -35,7 +35,7 @@ function initShowRecipeDetail() {
 
         // Fermer en cliquant en dehors du conteneur
         const container = document.querySelector('.recipe-detail-container');
-        if (container.style.display !== 'none' && !container.contains(e.target)) {
+        if(container && container.style.display !== 'none' && !container.contains(e.target)) {
             closeRecipeDetail();
             return;
         }
@@ -44,6 +44,12 @@ function initShowRecipeDetail() {
         if (favoriteActionBtn) {
             processFavoriteUpdate(favoriteActionBtn);
             return;
+        }
+       
+        const clickedFavLink = e.target.closest('.btn-nav-fav');
+        if (clickedFavLink) {
+            handleGuestFavoritesNavigation(e, clickedFavLink);
+            return; 
         }
     });
 }
@@ -98,6 +104,7 @@ function processFavoriteUpdate(favBtn) {
                     updateBtnToFavorite(favBtn);
                 } else {
                     updateBtnToNormal(favBtn);
+                    removeCardIfInFavoritePage(recipeId);
                 }
             });
         // TODO: Gerer le badge pour ce cas
@@ -117,6 +124,7 @@ function toggleGuestFavorite(recipeId, favBtn){
     if(guestFavs.includes(recipeId)){
         guestFavs = guestFavs.filter(favId => favId !== recipeId); //retire recipeId
         updateBtnToNormal(favBtn);
+        removeCardIfInFavoritePage(recipeId);
     }else{
         guestFavs.push(recipeId);
         updateBtnToFavorite(favBtn);
@@ -157,4 +165,59 @@ function updateBadgeCount() {
 
     badge.textContent = count;
     badge.style.display = count > 0 ? 'inline-block' : 'none';
+}
+
+
+/**
+ * @param {Event} e - L'objet événement pour stopper la redirection
+ * @param {HTMLElement} element - Le lien cliqué
+ * Redirige l'invité vers la page des favoris en incluant les IDs du localStorage
+ */
+function handleGuestFavoritesNavigation(e, element) {
+    if (!IS_CONNECTED) {
+        e.preventDefault();
+        const guestFavs = JSON.parse(localStorage.getItem('guest_favorites')) || [];
+        if (guestFavs.length > 0) {
+            const ids = guestFavs.join(',');
+            window.location.href = element.href + `&ids=${ids}`;
+        } else {
+            window.location.href = element.href + `&ids=none`;
+        }
+    }
+}
+
+/**
+ * Supprime la carte de la recette (qui vient d'être retirer) de l'affichage si on est sur la page favoris.
+ * @param {string} recipeId - ID de la recette à retirer.
+ */
+function removeCardIfInFavoritePage(recipeId) {
+    // On vérifie si l'URL contient "favorite" (donc si on est sur la page des favoris)
+    const isFavoritePage = window.location.href.includes('favorite');
+    if (isFavoritePage) {
+        closeRecipeDetail();
+        const showBtn = document.querySelector(`.show-recipe[data-recipe-id="${recipeId}"]`);
+        const card = showBtn ? showBtn.closest('.recipe-card') : null;
+
+        if (card) {
+            card.classList.add('recipe-card-fade-out'); // CSS de transition plus cool
+            setTimeout(() => {
+                card.remove();
+                const countText = document.querySelector('.recipes-count');
+                const remaining = document.querySelectorAll('.recipe-card').length;
+                countText.textContent = `${remaining} recettes sauvegardées`;
+                if (remaining === 0) {
+                    const grid = document.querySelector('.recipes-grid'); 
+                    if (grid) {
+                        grid.innerHTML = `
+                            <div class="empty-state">
+                                <div class="empty-state-icon">🔍</div>
+                                <h3>Aucune recette trouvée</h3>
+                            </div>
+                        `;
+                    }
+                }
+                
+            }, 300);
+        }
+    }
 }

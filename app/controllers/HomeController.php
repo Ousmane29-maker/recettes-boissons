@@ -23,9 +23,9 @@ class HomeController extends Controller {
         //Préparer les données pour la vue
         $requiredTitles = [
             'Mojito',
-            'Piña Colada',
+            'Tequila Sunrise',
             'Caipirinha',
-            'Raifortissimo'
+            'Shoot Up'
         ];
 
         require_once MODELS_PATH . '/RecipeModel.php';
