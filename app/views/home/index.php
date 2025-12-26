@@ -19,7 +19,7 @@
             
             <?php if (!$this->isLoggedIn()): ?>
                 <!-- Si l'utilisateur n'est PAS connecté, afficher le bouton d'inscription -->
-                <a href="index.php?page=user&action=register" class="btn btn-secondary btn-large">
+                <a href="index.php?page=user&action=showRegisterPage" class="btn btn-secondary btn-large">
                     Créer un compte gratuit
                 </a>
             <?php endif; ?>
@@ -118,7 +118,7 @@
             <section class="cta-banner">
                 <h2>Prêt à commencer ?</h2>
                 <p>Créez votre compte gratuitement et commencez à sauvegarder vos recettes préférées dès aujourd'hui !</p>
-                <a href="index.php?page=user&action=register" class="btn btn-white btn-large">
+                <a href="index.php?page=user&action=showRegisterPage" class="btn btn-white btn-large">
                     S'inscrire gratuitement
                 </a>
             </section>

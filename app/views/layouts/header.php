@@ -42,7 +42,7 @@
                 <?php else: ?>
                     <!-- Utilisateur non connecté -->
                     <a href="<?php echo BASE_URL; ?>index.php?page=user&action=login" class="btn btn-secondary">Connexion</a>
-                    <a href="<?php echo BASE_URL; ?>index.php?page=user&action=register" class="btn btn-primary">Inscription</a>
+                    <a href="<?php echo BASE_URL; ?>index.php?page=user&action=showRegisterPage" class="btn btn-primary">Inscription</a>
                 <?php endif; ?>
             </div>
         </header>

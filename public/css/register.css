@@ -1,0 +1,59 @@
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Ajuste selon la place que tu as entre ton header et footer */
+    width: 100%;
+}
+
+.register-container {
+    background: white;
+    padding: 2rem; /* Réduit pour gagner de la place */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 600px;    /* Un peu plus large pour compenser la hauteur */
+    font-size: 0.85rem; /* Police légèrement plus petite */
+    
+    width: 90%;         
+    max-width: 600px;    
+    
+    font-size: 0.85rem;
+    box-sizing: border-box; 
+
+}
+
+.register-container h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px; /* Marges minimales */
+}
+
+.form-group input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-top: 2px; 
+}
+
+.error-message {
+    font-size: 0.75rem;
+    color: red;
+    min-height: 14px; /* Hauteur fixe pour éviter les sauts de mise en page */
+}
+
+.input-error {
+    border-color: #d63031 !important;
+    background-color: #fff5f5;
+}
+
+/* Animation fluide pour l'apparition des messages */
+.error-message {
+    transition: all 0.3s ease;
+    display: block;
+}

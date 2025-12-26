@@ -1,0 +1,72 @@
+const matchesRegex = (regex, msg) => (val) => (!val) ? "" : (regex.test(val) ? "" : msg);
+
+const rules = {
+    login: (val) => {
+        if (!val.trim()) return "Le login est obligatoire.";
+        return /^[a-zA-Z0-9._]{3,20}$/.test(val) ? "" : "Login invalide (3 à 20 caractères).";
+    },
+    password: (val) => {
+        if (val.length < 8) return "Minimum 8 caractères.";
+        if (!/[A-Z]/.test(val)) return "Il faut au moins une majuscule.";
+        if (!/[0-9]/.test(val)) return "Il faut au moins un chiffre.";
+        if (!/[!@#$%^&*(),.?":{}|<>]/.test(val)) return "Il faut un caractère spécial.";
+        return "";
+    },
+    date_naissance: (val) => {
+        if (!val) return "";
+        const date = new Date(val);
+        if (date > new Date()) return "Date dans le futur !";
+        if (date.getFullYear() < 1900) return "Année invalide.";
+        return "";
+    },
+    nom:    matchesRegex(/^[a-zA-ZÀ-ÿ\s'-]{2,}$/, "Nom invalide (2 lettres min)."),
+    prenom: matchesRegex(/^[a-zA-ZÀ-ÿ\s'-]{2,}$/, "Prénom invalide (2 lettres min)."),
+    ville:  matchesRegex(/^[a-zA-ZÀ-ÿ\s'-]{2,}$/, "Ville invalide (2 lettres min)."),
+    email:  matchesRegex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Format email invalide."),
+    cp:     matchesRegex(/^\d{5}$/, "5 chiffres requis."),
+    tel:    matchesRegex(/^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/, "Téléphone invalide.")
+};
+
+/**
+ * Valide un élément spécifique et affiche son message d'erreur
+ */
+function validateInput(input) {
+    const errorSpan = document.getElementById(`error-${input.id}`);
+    if (!errorSpan || !rules[input.id]) return true;
+
+    const message = rules[input.id](input.value);
+    errorSpan.textContent = message;
+    return message === "";
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('register-form');
+    
+    form.addEventListener('focusout', (e) => {
+        if (e.target.tagName === 'INPUT') {
+            validateInput(e.target);
+        }
+    });
+
+    form.addEventListener('submit', handleFormSubmit);
+});
+
+async function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const inputs = form.querySelectorAll('input');
+    
+    // On valide tout avant d'envoyer
+    let isAllValid = true;
+    inputs.forEach(input => {
+        if (!validateInput(input)) isAllValid = false;
+    });
+
+    if (isAllValid) {
+        sendData(form);
+    }
+}
+
+async function sendData(form) {
+   // TODO
+}

@@ -37,7 +37,6 @@ function initShowRecipeDetail() {
         const container = document.querySelector('.recipe-detail-container');
         if(container && container.style.display !== 'none' && !container.contains(e.target)) {
             closeRecipeDetail();
-            return;
         }
         // Favoris
         const favoriteActionBtn = e.target.closest('.add-cancel-favorite');
