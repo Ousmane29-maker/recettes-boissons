@@ -41,14 +41,15 @@ function validateInput(input) {
 
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('register-form');
+    if(form){
+        form.addEventListener('focusout', (e) => {
+            if (e.target.tagName === 'INPUT') {
+                validateInput(e.target);
+            }
+        });
+        form.addEventListener('submit', handleFormSubmit);
+    }
     
-    form.addEventListener('focusout', (e) => {
-        if (e.target.tagName === 'INPUT') {
-            validateInput(e.target);
-        }
-    });
-
-    form.addEventListener('submit', handleFormSubmit);
 });
 
 async function handleFormSubmit(e) {
@@ -68,5 +69,39 @@ async function handleFormSubmit(e) {
 }
 
 async function sendData(form) {
-   // TODO
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+        const response = await fetch('index.php?page=user&action=subscribe', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert("Inscription réussie !");
+            window.location.href = "index.php?page=user&action=showLoginPage";
+        } else {
+            handleServerError(result);
+        }
+    } catch (error) {
+        alert("Une erreur réseau est survenue. réessayez !");
+    }
+}
+
+/**
+ * Gère les erreurs renvoyées par le PHP (ex: Login déjà utilisé)
+ */
+function handleServerError(result) {
+    if (result.field) {
+        const errorSpan = document.getElementById(`error-${result.field}`);
+        if (errorSpan) {
+            errorSpan.textContent = result.message;
+        }
+    } 
 }

@@ -28,11 +28,6 @@ header {
     gap: 10px;
 }
 
-.logo::before {
-    content: "🍹";
-    font-size: 32px;
-}
-
 nav {
     display: flex;
     gap: 30px;
