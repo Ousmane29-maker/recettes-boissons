@@ -57,3 +57,14 @@
     transition: all 0.3s ease;
     display: block;
 }
+
+.auth-switch a {
+    color: var(--color-primary); 
+    text-decoration: none; 
+    transition: color 0.3s ease; 
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+    color: var(--color-primary-dark); 
+}

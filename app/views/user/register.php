@@ -73,7 +73,10 @@
             <span id="error-tel" class="error-message"></span>
         </div>
 
-        <button type="submit" id="btn-register" class ="btn btn-primary btn-sm">S'inscrire</button>
+        <div class="form-actions">
+            <button type="submit" id="btn-register" class ="btn btn-primary btn-submit-full">S'inscrire</button>
+        </div>
+    
     </form>
 
     <div class="auth-switch">

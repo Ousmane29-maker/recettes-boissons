@@ -59,6 +59,13 @@
     color: inherit;
 }
 
+.btn-submit-full {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 1rem auto ; 
+}
+
         /* le badge en rouge qui contabilise le nombre de recettes sauvegardées */
 .favorites-badge {
     position: absolute; /* Sort le badge du flux normal */
