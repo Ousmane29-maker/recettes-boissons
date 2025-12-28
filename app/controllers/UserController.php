@@ -10,42 +10,35 @@ class UserController extends Controller{
 
     
 
-    // public function subscribe() {
-    //     header('Content-Type: application/json');
-    
-    //     $json = file_get_contents('php://input');
-    //     $data = json_decode($json, true);
-
-    //     if (!$data) {
-    //         echo json_encode(['success' => false, 'message' => 'Données invalides']);
-    //         exit;
-    //     }
-    
-    //     $userModel = new UserModel();
- 
-    //     if ($userModel->loginExists($data['login'])) {
-    //         echo json_encode([
-    //             'success' => false, 
-    //             'message' => 'Ce login est déjà utilisé.',
-    //             'field' => 'login'
-    //         ]);
-    //         exit; 
-    //     }
-    
-    //     //$success = $userModel->register($data);
-    //     $success = true;
-    
-
-    //     echo json_encode(['success' => $success]);
-    //     exit; 
-    // }
-
     public function subscribe() {
         header('Content-Type: application/json');
-       
-        echo json_encode(['success' => true, 'message' => 'Test réussi']);
-        exit; 
+        $data = json_decode(file_get_contents('php://input'), true);
+        try {
+            if (empty($data)) throw new Exception("Aucune donnée reçue.");
+            require_once MODELS_PATH .'/UserModel.php';
+            $userModel = new UserModel();
+            $this->validateUserAvailability($userModel, $data['login']);
+            $userModel->register($data);
+            $this->jsonResponse(true, "Inscription réussie !");
+    
+        } catch (Exception $e) {
+            $this->jsonResponse(false, $e->getMessage());
+        }
     }
+    
+    private function validateUserAvailability($model, $login) {
+        if ($model->loginExists($login)) {
+            echo json_encode(['success' => false, 'message' => 'Login déjà pris', 'field' => 'login']);
+            exit;
+        }
+    }
+    
+    private function jsonResponse(bool $success, string $message) {
+        echo json_encode(['success' => $success, 'message' => $message]);
+        exit;
+    }
+
+    
 
     public function showLoginPage(){
         $this->render("user/login",

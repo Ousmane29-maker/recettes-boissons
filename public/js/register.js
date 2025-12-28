@@ -75,25 +75,19 @@ async function sendData(form) {
     try {
         const response = await fetch('index.php?page=user&action=subscribe', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
-
         const result = await response.json();
-
         if (result.success) {
-            alert("Inscription réussie !");
-            window.location.href = "index.php?page=user&action=showLoginPage";
+            window.location.href = "index.php?page=user&action=showLoginPage&success=1"
         } else {
             handleServerError(result);
         }
     } catch (error) {
-        alert("Une erreur réseau est survenue. réessayez !");
+        alert("Connexion au serveur impossible. Vérifiez votre connexion.");
     }
 }
-
 /**
  * Gère les erreurs renvoyées par le PHP (ex: Login déjà utilisé)
  */
