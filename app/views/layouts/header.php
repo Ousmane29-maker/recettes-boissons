@@ -41,7 +41,7 @@
                     <a href="<?php echo BASE_URL; ?>index.php?page=user&action=logout" class="btn btn-primary">Déconnexion</a>
                 <?php else: ?>
                     <!-- Utilisateur non connecté -->
-                    <a href="<?php echo BASE_URL; ?>index.php?page=user&action=login" class="btn btn-secondary">Connexion</a>
+                    <a href="<?php echo BASE_URL; ?>index.php?page=user&action=showLoginPage" class="btn btn-secondary">Connexion</a>
                     <a href="<?php echo BASE_URL; ?>index.php?page=user&action=showRegisterPage" class="btn btn-primary">Inscription</a>
                 <?php endif; ?>
             </div>

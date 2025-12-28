@@ -38,11 +38,13 @@ class UserController extends Controller{
         exit;
     }
 
-    
 
-    public function showLoginPage(){
+
+    public function showLoginPage($params = []){
+        $status = $params['success'] ?? 0;
         $this->render("user/login",
-        ['page_css_file' => 'login.css']
+        [   'status' => $status,
+            'page_css_file' => 'login.css']
         );
     }
 }

@@ -4,7 +4,7 @@
     <form id="register-form" novalidate>
         
         <div class="form-group">
-            <label for="login">Login *</label>
+            <label for="login">Identifiant *</label>
             <input type="text" id="login" name="login" placeholder="Choisissez un login">
             <span id="error-login" class="error-message"></span>
         </div>
@@ -31,7 +31,7 @@
         <div class="form-group">
             <label>Sexe</label>
             <div class="radio-inline">
-                <input type="radio" name="sexe" value="H" id="sexe-h"> <label for="sexe-h">Homme</label>
+                <input type="radio" name="sexe" value="M" id="sexe-h"> <label for="sexe-h">Homme</label>
                 <input type="radio" name="sexe" value="F" id="sexe-f"> <label for="sexe-f">Femme</label>
             </div>
             <span id="error-sexe" class="error-message"></span>
@@ -80,7 +80,7 @@
     </form>
 
     <div class="auth-switch">
-        <p>Vous avez déjà un compte ? <a href="index.php?controller=user&action=login">Se connecter</a></p>
+        <p>Vous avez déjà un compte ? <a href="index.php?page=user&action=showLoginPage">Se connecter</a></p>
     </div>
 </section>
 </div>
