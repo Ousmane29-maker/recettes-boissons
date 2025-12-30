@@ -246,4 +246,134 @@ public function getFavoritesByUserId($userId) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+public function suggestIngredientsByPrefix(string $prefix, int $limit = 10): array
+{
+        $sql = "SELECT food_id AS id, food_name AS name
+                FROM FOOD
+                WHERE food_name LIKE :pfx
+                ORDER BY LENGTH(food_name) ASC, food_name ASC
+                LIMIT :lim";
+        $stmt = $this->pdo->prepare($sql);
+        $like = $prefix . '%';
+        $stmt->bindValue(':pfx', $like, PDO::PARAM_STR);
+        $stmt->bindValue(':lim', (int)$limit, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+    public function searchRecipesWithScoring(array $includeNames, array $excludeNames, array $weights = []): array
+    {
+        
+        $w_match   = isset($weights['w_match'])   ? (float)$weights['w_match']   : 1.0;
+        $w_recall  = isset($weights['w_recall'])  ? (float)$weights['w_recall']  : 0.7;
+        $w_missing = isset($weights['w_missing']) ? (float)$weights['w_missing'] : 0.6;
+
+        
+        $includeIdsClosure = $this->expandNamesToDescendantIds($includeNames);
+        $excludeIdsClosure = $this->expandNamesToDescendantIds($excludeNames);
+
+        
+        $candidateRecipes = $this->getRecipesFiltered($includeIdsClosure, $excludeIdsClosure);
+
+        
+        $scored = [];
+        foreach ($candidateRecipes as $r) {
+            $recipeId = (int)$r['recipe_id'];
+            
+            $recipeFoodIds = $this->getRecipeFoodIds($recipeId);
+
+            $matchCount = count(array_intersect($recipeFoodIds, $includeIdsClosure));
+            
+            $includeTotal = max(1, count($includeIdsClosure));
+            
+            $missingCount = max(0, $includeTotal - $matchCount);
+
+            
+            $recipeTotal = max(1, count($recipeFoodIds));
+            $recall = $matchCount / $recipeTotal;
+
+            
+            $score = ($w_match * ($matchCount / $includeTotal))
+                   + ($w_recall * $recall)
+                   - ($w_missing * ($missingCount / $includeTotal));
+
+            $r['score'] = round(max(0, $score), 4);
+            $scored[] = $r;
+        }
+
+        
+        usort($scored, function ($a, $b) {
+            if ($a['score'] === $b['score']) {
+                return strcmp($a['title'], $b['title']);
+            }
+            return ($a['score'] > $b['score']) ? -1 : 1;
+        });
+
+        return $scored;
+    }
+
+  
+    private function expandNamesToDescendantIds(array $names): array
+    {
+        $ids = [];
+        foreach ($names as $name) {
+            $id = $this->getFoodIdByName($name);
+            if ($id !== null) {
+                
+                $desc = $this->getAllDescendants($id); 
+                $ids = array_merge($ids, $desc);
+            }
+        }
+        
+        return array_values(array_unique(array_map('intval', $ids)));
+    }
+
+ 
+    private function getRecipesFiltered(array $includeIds, array $excludeIds): array
+    {
+        
+        $excludeClause = '';
+        $params = [];
+        if (!empty($excludeIds)) {
+            $place = implode(',', array_fill(0, count($excludeIds), '?'));
+            $excludeClause = "AND r.recipe_id NOT IN (
+                SELECT recipe_id FROM RECIPE_FOOD WHERE food_id IN ($place)
+            )";
+            $params = array_merge($params, $excludeIds);
+        }
+
+        
+        if (empty($includeIds)) {
+            $sql = "SELECT r.recipe_id, r.title, r.photo, r.preparation
+                    FROM RECIPE r
+                    WHERE 1=1 $excludeClause
+                    ORDER BY r.title ASC";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+            
+        }
+
+        
+        $placeInc = implode(',', array_fill(0, count($includeIds), '?'));
+        $sql = "SELECT DISTINCT r.recipe_id, r.title, r.photo, r.preparation
+                FROM RECIPE r
+                JOIN RECIPE_FOOD rf ON rf.recipe_id = r.recipe_id
+                WHERE rf.food_id IN ($placeInc)
+                $excludeClause
+                ORDER BY r.title ASC";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(array_merge($includeIds, $params));
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+  
+    private function getRecipeFoodIds(int $recipeId): array
+    {
+        $stmt = $this->pdo->prepare("SELECT food_id FROM RECIPE_FOOD WHERE recipe_id = :rid");
+        $stmt->execute([':rid' => $recipeId]);
+        $rows = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        return array_map('intval', $rows);
+    }
+
 }
