@@ -54,7 +54,7 @@
 .btn-nav-fav {
     position: relative; /* Définit le point de repère pour le badge */
     display: inline-block;
-    padding-right: 12px; /* Espace pour ne pas que le badge chevauche trop le texte */
+    padding-right: 12px; 
     text-decoration: none;
     color: inherit;
 }
@@ -172,7 +172,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 80vh; /* Ajuste selon la place que tu as entre ton header et footer */
+    min-height: 80vh; 
     width: 100%;
 }
 
@@ -184,7 +184,7 @@
 .form-group {
     display: flex;
     flex-direction: column;
-    margin-bottom: 5px; /* Marges minimales */
+    margin-bottom: 5px; 
 }
 
 .form-group input {
@@ -198,7 +198,7 @@
 .error-message {
     font-size: 0.75rem;
     color: red;
-    min-height: 14px; /* Hauteur fixe pour éviter les sauts de mise en page */
+    min-height: 14px; 
 }
 
 .input-error {

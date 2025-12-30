@@ -5,7 +5,7 @@
         
         <div class="form-group">
             <label for="login">Identifiant *</label>
-            <input type="text" id="login" name="login" placeholder="Choisissez un login">
+            <input type="text" id="login" name="login">
             <span id="error-login" class="error-message"></span>
         </div>
 
@@ -69,7 +69,7 @@
 
         <div class="form-group">
             <label for="tel">Téléphone</label>
-            <input type="tel" id="tel" name="tel">
+            <input type="tel" id="tel" name="tel" placeholder="06 12 34 56 78">
             <span id="error-tel" class="error-message"></span>
         </div>
 

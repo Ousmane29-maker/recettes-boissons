@@ -2,6 +2,7 @@
 
 /**
  * Modèle pour la gestion des utilisateurs
+ * Gère l'accès et les manipulations de la table USER et USER_ADDRESS
  */
 class UserModel {
     
@@ -82,5 +83,12 @@ class UserModel {
             ':city'        => !empty($data['ville'])   ? $data['ville']   : null
        ]);
    }
+
+   public function findByLogin(string $login) {
+    $sql = "SELECT * FROM USER WHERE login = :login";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([':login' => $login]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
 
 }

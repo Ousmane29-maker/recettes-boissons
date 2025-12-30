@@ -36,7 +36,6 @@
             <div class="user-section">
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <!-- Utilisateur connecté -->
-                    <span>Bonjour, <?php echo htmlspecialchars($_SESSION['login']); ?> !</span>
                     <a href="<?php echo BASE_URL; ?>index.php?page=user&action=profile" class="btn btn-secondary">Mon profil</a>
                     <a href="<?php echo BASE_URL; ?>index.php?page=user&action=logout" class="btn btn-primary">Déconnexion</a>
                 <?php else: ?>

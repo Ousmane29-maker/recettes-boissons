@@ -106,8 +106,16 @@ class RecipeController extends Controller{
             echo 'Recette non trouvée';
             return;
         }
+
+        $isFavorite = false;
+        if (isset($_SESSION['user_id'])) {
+            require_once MODELS_PATH . '/FavoriteModel.php';
+            $favoriteModel = new FavoriteModel();
+            $isFavorite = $favoriteModel->exists($_SESSION['user_id'], $recipeId);
+        }
         $this->renderPartial('recipe/recipeDetail', [
-            'recipe' => $recipe
+            'recipe' => $recipe,
+            'isFavorite' => $isFavorite // On passe la variable à la vue
         ]);
     }
 }

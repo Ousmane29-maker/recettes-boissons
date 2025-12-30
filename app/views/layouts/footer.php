@@ -8,6 +8,7 @@
     <script src="<?= BASE_URL ?>js/breadcrumb.js" defer></script>
     <script src="<?= BASE_URL ?>js/showRecipeDetail.js" defer></script>
     <script src="<?= BASE_URL ?>js/register.js" defer></script>
+    <script src="<?= BASE_URL ?>js/login.js" defer></script>
 
     
 </body>

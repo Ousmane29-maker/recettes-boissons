@@ -14,7 +14,7 @@
  */
 
 
-// Démarrer ou reprendre la session
+// Centralized Session Management
 session_start();
 
 // Charger le fichier de configuration : il contient toutes les constantes (chemins, URLs, etc.)

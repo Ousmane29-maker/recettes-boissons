@@ -236,4 +236,17 @@ public function getFoodById($foodId) {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
     
+
+public function getFavoritesByUserId($userId) {
+    $sql = "SELECT r.* 
+            FROM RECIPE r
+            INNER JOIN FAVORITE_RECIPE f ON r.recipe_id = f.recipe_id
+            WHERE f.user_id = :userId";
+            
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([':userId' => $userId]);
+    
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 }

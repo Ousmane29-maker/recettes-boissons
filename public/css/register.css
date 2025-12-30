@@ -1,12 +1,11 @@
 
 .register-container {
     background: white;
-    padding: 2rem; /* Réduit pour gagner de la place */
+    padding: 2rem; 
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    width: 600px;    /* Un peu plus large pour compenser la hauteur */
-    font-size: 0.85rem; /* Police légèrement plus petite */
-    
+    width: 600px;    
+    font-size: 0.85rem; 
     width: 90%;         
     max-width: 600px;    
     

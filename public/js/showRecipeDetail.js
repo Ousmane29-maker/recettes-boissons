@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
  * Évite de poser des écouteurs sur chaque bouton individuellement.
  */
 function initShowRecipeDetail() {  
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
         const showButton = e.target.closest('.show-recipe');
         if (showButton) {
             const recipeId = showButton.dataset.recipeId;
@@ -41,7 +41,7 @@ function initShowRecipeDetail() {
         // Favoris
         const favoriteActionBtn = e.target.closest('.add-cancel-favorite');
         if (favoriteActionBtn) {
-            processFavoriteUpdate(favoriteActionBtn);
+            await processFavoriteUpdate(favoriteActionBtn);
             return;
         }
        
@@ -92,21 +92,25 @@ function closeRecipeDetail() {
  * Dirige l'action de favoris vers le bon système (BDD ou LocalStorage).
  * @param {HTMLElement} favBtn - Le bouton cliqué.
  */
-function processFavoriteUpdate(favBtn) {
+async function processFavoriteUpdate(favBtn) {
     const recipeId = favBtn.dataset.recipeId;
-    if (IS_CONNECTED) { 
-        // Mode connecté : Envoi au serveur PHP (Base de données)
-        fetch(`index.php?page=favorite&action=toggle&recipe_id=${recipeId}`) 
-            .then(res => res.json())
-            .then(data => {
-                if(data.status === 'added') {
+    if (IS_CONNECTED) {
+        try {
+            const response = await fetch(`index.php?page=favorite&action=toggle&recipe_id=${recipeId}`);
+            const data = await response.json();
+
+            if (data.success) {
+                if (data.isFavorite) {
                     updateBtnToFavorite(favBtn);
                 } else {
                     updateBtnToNormal(favBtn);
                     removeCardIfInFavoritePage(recipeId);
                 }
-            });
-        // TODO: Gerer le badge pour ce cas
+                await updateBadgeCount(); 
+            }
+        } catch (error) {
+            console.error("Erreur détectée :", error);
+        }
     } else {
         toggleGuestFavorite(recipeId, favBtn);
     }
@@ -155,12 +159,24 @@ function updateBtnToNormal(btn) {
  * Calcule le nombre de favoris et met à jour le badge de notification.
  * Gère l'affichage (caché si 0).
  */
-function updateBadgeCount() {
+async function updateBadgeCount() {
     const badge = document.querySelector('.favorites-badge');
     if (!badge) return;
-
-    const guestFavs = JSON.parse(localStorage.getItem('guest_favorites')) || [];
-    const count = guestFavs.length;
+    let count = 0;
+    if (IS_CONNECTED) {
+        // Mode connecté : On demande le compte au serveur
+        try {
+            const response = await fetch('index.php?page=favorite&action=getCount');
+            const data = await response.json();
+            count = data.count;
+        } catch (e) {
+            console.error("Erreur badge:", e);
+        }
+    } else {
+        // Mode invité : LocalStorage
+        const guestFavs = JSON.parse(localStorage.getItem('guest_favorites')) || [];
+        count = guestFavs.length;
+    }
 
     badge.textContent = count;
     badge.style.display = count > 0 ? 'inline-block' : 'none';

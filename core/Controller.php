@@ -105,7 +105,6 @@ class Controller {
      * @return bool true si connecté, false sinon
      */
     protected function isLoggedIn() {
-        // Vérifier si la variable de session user_id existe et n'est pas vide
         return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
     }
     

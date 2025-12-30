@@ -10,14 +10,14 @@
             <div class="form-group">
                 <label for="login">Identifiant</label>
                 <input type="text" name="login" id="login">
-                <span id="error-login" class="error-message"></span>
             </div>
 
             <div class="form-group">
                 <label for="password">Mot de passe</label>
                 <input type="password" name="password" id="password">
-                <span id="error-password" class="error-message"></span>
             </div>
+
+            <div id="login-error" class="error-message"></div>
 
             <button type="submit" id="btn-log" class="btn btn-primary btn-submit-full">Se connecter</button>
         </form>
