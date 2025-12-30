@@ -215,10 +215,7 @@ public function getRecipesByFoods($foodIds) {
         ORDER BY r.title ASC
     ");
     
-    // Exécuter la requête avec les IDs
     $stmt->execute($foodIds);
-    
-    // Retourner toutes les recettes trouvées
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 

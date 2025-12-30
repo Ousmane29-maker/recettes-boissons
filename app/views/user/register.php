@@ -5,13 +5,13 @@
         
         <div class="form-group">
             <label for="login">Identifiant *</label>
-            <input type="text" id="login" name="login">
+            <input type="text" id="login" name="login" required>
             <span id="error-login" class="error-message"></span>
         </div>
 
         <div class="form-group">
             <label for="password">Mot de passe *</label>
-            <input type="password" id="password" name="password" placeholder="********">
+            <input type="password" id="password" name="password" placeholder="********" required>
             <span id="error-password" class="error-message"></span>
         </div>
 

@@ -1,0 +1,96 @@
+/* --- Conteneur Principal --- */
+.profile-container {
+    background: white;
+    padding: 2.5rem; 
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 38%;         
+    max-width: 550px; 
+    margin: 2rem auto;
+    font-size: 0.9rem;
+    box-sizing: border-box; 
+}
+
+/* --- Titre --- */
+.profile-container h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+/* --- Structure des lignes --- */
+.profile-row-container {
+    margin-bottom: 10px; /* Espace pour le message d'erreur en dessous */
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* Label (à gauche) */
+.profile-row label {
+    font-weight: bold;
+    color: #555;
+    flex: 1;
+}
+
+/* Valeurs et Inputs (à droite) */
+.profile-row span, 
+.profile-row .edit-mode {
+    flex: 2;
+    display: flex;
+    justify-content: flex-end; /* Aligne le contenu à droite */
+    text-align: right;
+}
+
+/* --- Style des champs de saisie --- */
+.profile-row input {
+    width: 220px;       
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.profile-row input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.2);
+}
+
+
+.profile-footer {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+
+
+
+.d-none { display: none !important; }
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .profile-container { width: 60%; }
+}
+
+@media (max-width: 768px) {
+    .profile-container { 
+        width: 95%; 
+        padding: 1.5rem; 
+    }
+    .profile-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .profile-row span, .profile-row .edit-mode, .profile-row input {
+        width: 100%;
+        text-align: left;
+        justify-content: flex-start;
+    }
+}

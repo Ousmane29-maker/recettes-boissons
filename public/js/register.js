@@ -3,7 +3,7 @@ const matchesRegex = (regex, msg) => (val) => (!val) ? "" : (regex.test(val) ? "
 const rules = {
     login: (val) => {
         if (!val.trim()) return "Le login est obligatoire.";
-        return /^[a-zA-Z0-9._]{3,20}$/.test(val) ? "" : "Login invalide (3 à 20 caractères).";
+        return /^[a-zA-Z0-9._]{3,20}$/.test(val) ? "" : "identifiant invalide (3 à 20 caractères).";
     },
     password: (val) => {
         if (val.length < 8) return "Minimum 8 caractères.";
@@ -34,8 +34,23 @@ function validateInput(input) {
     const errorSpan = document.getElementById(`error-${input.id}`);
     if (!errorSpan || !rules[input.id]) return true;
 
-    const message = rules[input.id](input.value);
+    const val = input.value.trim();
+
+    // Si le champ est vide ET requis (ex: Register)
+    if (val === "" && input.hasAttribute('required')) {
+        errorSpan.textContent = "Ce champ est obligatoire.";
+        return false;
+    }
+
+    //GESTION DU VIDE OK : Si le champ est vide ET non requis (ex: Profil)
+    if (val === "" && !input.hasAttribute('required')) {
+        errorSpan.textContent = "";
+        return true; 
+    }
+
+    const message = rules[input.id](val);
     errorSpan.textContent = message;
+    
     return message === "";
 }
 

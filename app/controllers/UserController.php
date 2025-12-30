@@ -97,6 +97,62 @@ class UserController extends Controller{
         $this->jsonResponse(true, "Synchronisation réussie.");
     }
 
+    public function profile() {
+        if (!isset($_SESSION['user_id'])) {
+            $this->redirect('index.php?page=user&action=showLoginPage');
+        }
+    
+        require_once MODELS_PATH . '/UserModel.php';
+        $model = new UserModel();
+        $user = $model->getUserById($_SESSION['user_id']);
+        $userAdress = $model->getUserAdressById($_SESSION['user_id']);
+    
+        $this->render('user/profile', [
+            'user' => $user,
+            'userAdress' => $userAdress,
+            'page_css_file' => 'profile.css'
+
+        ]);
+    }
+
+    public function updateProfile() {
+        if (!isset($_SESSION['user_id'])) {
+            $this->redirect('index.php?page=user&action=showLoginPage');
+        }
+    
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $userId = $_SESSION['user_id'];
+            $data = [
+                'login'       => trim($_POST['login']),
+                'password' => trim($_POST['new_password']),
+                'last_name'   => trim($_POST['last_name']),
+                'first_name'  => trim($_POST['first_name']),
+                'gender'      => $_POST['gender'] ?? null,
+                'email'       => trim($_POST['email']),
+                'phone'       => trim($_POST['phone']),
+                'address'     => trim($_POST['address']),
+                'postal_code' => trim($_POST['postal_code']),
+                'city'        => trim($_POST['city'])
+            ];
+    
+            require_once MODELS_PATH . '/UserModel.php';
+            $userModel = new UserModel();
+    
+            // 3. Vérification : le nouveau login n'est-il pas déjà pris par quelqu'un d'AUTRE ?
+            // On utilise la fonction isLoginAvailableForUpdate que nous avons créée plus tôt
+            if (!$userModel->isLoginAvailableForUpdate($data['login'], $userId)) {
+                $this->redirect('index.php?page=user&action=profile&error=login_taken');
+            }
+    
+            if ($userModel->updateProfile($userId, $data)) {
+                $_SESSION['user_name'] = $data['login'];
+                $this->redirect('index.php?page=user&action=profile&status=success');
+            } else {
+                $this->redirect('index.php?page=user&action=profile&status=db_error');
+            }
+        }
+    }
+
 }
 
 ?>
