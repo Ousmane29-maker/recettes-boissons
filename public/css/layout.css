@@ -15,7 +15,7 @@ header {
     left: 0;
     right: 0;
     width: 100%;
-    z-index: 102;
+    z-index: 2000;
 }
 
 
@@ -44,8 +44,29 @@ nav a {
 }
 
 nav a:hover {
+    background: transparent; 
+    color: var(--color-primary); 
+    transform: translateY(-2px); 
+}
+
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
     background: var(--color-primary);
-    color: white;
+    transition: all 0.3s;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 60%; /* La ligne s'étire au survol */
 }
 
 .user-section {
@@ -54,20 +75,96 @@ nav a:hover {
     align-items: center;
 }
 
-/* Responsive Header */
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        gap: 20px;
-        text-align: center;
-    }
-    
-    nav {
-        flex-direction: column;
-        gap: 10px;
-    }
+/* --- Desktop */
+.burger-icon {
+    display: none; /* Caché sur desktop */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
 }
 
+.burger-icon span {
+    width: 30px;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+/* --- Mobile --- */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px 20px;
+        justify-content: space-between; /* Logo à gauche, burger à droite */
+    }
+
+    .burger-icon {
+        display: flex; /* On l'affiche */
+    }
+
+    /* Le menu caché */
+    .nav-container {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 80px; /* Juste en dessous du header */
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        border-radius: 0 0 15px 15px;
+    }
+
+    /* Classe quand le menu est ouvert */
+    .nav-container.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centre les liens horizontalement */
+        gap: 15px;
+    }
+    nav, .user-section {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav a, .user-section a {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Empêche les liens de prendre 100% de large */
+        width: 100%;
+        gap: 10px;
+    }
+
+    nav a {
+        width: fit-content;  /* L'élément ne prend que la place de son texte */
+        padding: 8px 15px;
+        text-align: center;
+        display: flex;       /* Pour aligner le texte et le badge proprement */
+        align-items: center;
+        justify-content: center;
+        gap: 8px;           /* Espace fixe entre le texte "Favoris" et le badge */
+    }
+
+    .user-section {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin-top: 10px;
+        border-top: 1px solid #eee; /* Petite séparation visuelle */
+        padding-top: 15px;
+    }
+
+}
+
+.burger-icon.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+.burger-icon.open span:nth-child(2) { opacity: 0; }
+.burger-icon.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
 /* Footer */
 footer p{

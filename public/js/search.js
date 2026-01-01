@@ -140,20 +140,20 @@ function renderResults(items) {
     const shortPrep = (r.preparation || '').slice(0, 160) + (r.preparation && r.preparation.length > 160 ? '…' : '');
     const scorePct = Math.round((r.score || 0) * 100);
     return `
-      <div class="recipe-card">
-        <div class="recipe-image">
-          ${img ? `<img src="${img}" alt="${escapeHtml(r.title)}">` : '🍹'}
-        </div>
-        <div class="recipe-content">
-          <h4 class="recipe-title">${escapeHtml(r.title)}</h4>
-          <div class="recipe-preparation">${escapeHtml(shortPrep)}</div>
-          <div class="recipe-actions">
-            <button class="btn btn-secondary btn-sm show-recipe" data-recipe-id="${r.recipe_id}">Voir la recette</button>
-            <span class="score-badge" title="Score">${scorePct}%</span>
-          </div>
-        </div>
+  <div class="recipe-card">
+    <div class="recipe-image">
+      <img src="${r.image_url}" alt="${escapeHtml(r.title)}">
+    </div>
+    <div class="recipe-content">
+      <h4 class="recipe-title">${escapeHtml(r.title)}</h4>
+      <div class="recipe-preparation">${escapeHtml(shortPrep)}</div>
+      <div class="recipe-actions">
+        <button class="btn btn-primary btn-sm show-recipe" data-recipe-id="${r.recipe_id}">Voir la recette</button>
+        <span class="score-badge" title="Score">${scorePct}%</span>
       </div>
-    `;
+    </div>
+  </div>
+`;
   }).join('');
 }
 

@@ -26,3 +26,17 @@
     margin: 0 0 1rem 0;
     font-size: 1.2rem;
 }
+
+@media (max-width: 768px) {
+    .login-container {
+        width: 95%;      
+        padding: 1.5rem; 
+    }
+}
+
+@media (max-width: 1024px) {
+    .login-container {
+        width: 60%; 
+        padding: 2rem;
+    }
+}

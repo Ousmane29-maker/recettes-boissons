@@ -35,7 +35,7 @@ define('PHOTOS_PATH', 'photos/');
                 // URL DE BASE
 
 // URL de base du site (à adapter selon votre configuration)
-define('BASE_URL', 'http://localhost/web/recettes_boissons/public/');
+define('BASE_URL', 'http://localhost/web/test/recettes_boissons/public/');
 
 
                 // PARAMÈTRES DE DÉVELOPPEMENT

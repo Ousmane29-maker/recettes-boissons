@@ -47,6 +47,22 @@ class SearchController extends Controller
             'w_missing' => 0.6    
         ]);
 
+        // --- AJOUT DE LA VÉRIFICATION DES IMAGES ICI ---
+        foreach ($results as &$recipe) {
+            // On construit le chemin vers le fichier (ex: public/img/photos/cocktail.jpg)
+            $imagePath = PHOTOS_PATH . $recipe['photo'];
+
+            // Si le champ 'photo' est vide ou si le fichier n'existe pas physiquement
+            if (empty($recipe['photo']) || !file_exists($imagePath)) {
+                // On donne une image par défaut (assure-toi que ce fichier existe !)
+                $recipe['image_url'] = 'https://placehold.co/500x300?text=...';
+            } else {
+                // Tout est ok, on donne l'URL de la vraie photo
+                $recipe['image_url'] = BASE_URL . PHOTOS_PATH . $recipe['photo'];
+            }
+        }
+        // L'utilisation du "&" devant $recipe permet de modifier directement le tableau $results
+
         echo json_encode(['success' => true, 'results' => $results]);
     }
 }
