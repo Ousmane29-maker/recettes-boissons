@@ -36,9 +36,9 @@ $isFavorite = $isFavorite ?? false;
 </div>    
 
 </div>
-    <button class="add-cancel-favorite btn <?= $isFavorite ? 'is-favorite btn-danger' : 'btn-primary' ?>" 
-            data-recipe-id="<?= $recipe['recipe_id'] ?>">
-        <?= $isFavorite ? 'Retirer des favoris' : 'Ajouter en favoris' ?>
-    </button>
-</div>
+<button class="add-cancel-favorite btn <?= $isFavorite ? 'is-favorite btn-danger' : 'btn-primary' ?>" 
+        data-recipe-id="<?= $recipe['recipe_id'] ?>">
+    <?= $isFavorite ? 'Retirer des favoris' : 'Ajouter en favoris' ?>
+</button>
+
 

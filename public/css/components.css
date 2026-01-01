@@ -167,6 +167,51 @@
     margin-bottom: 30px;
 }
 
+/* --- ADAPTATION MOBILE (Écrans < 768px) --- */
+@media (max-width: 768px) {
+    .recipe-detail-container {
+        width: 95%;
+        max-height: 95vh; /* On utilise presque toute la hauteur de l'écran */
+        top: 50%;
+        padding: 20px;
+        border-radius: 0; 
+    }
+
+    .recipe-detail-card {
+        flex-direction: column; /* PASSAGE SUR UNE COLONNE */
+        gap: 15px;
+    }
+
+    .recipe-detail-image {
+        min-width: 100%;
+        height: 200px; /* On réduit la hauteur de l'image pour laisser de la place au texte */
+        flex: none;    /* Désactive le flex: 1 pour respecter la hauteur fixe */
+    }
+
+    .recipe-detail-content {
+        padding: 0;
+        text-align: center; /* Centrer le texte pour un meilleur look mobile */
+    }
+
+    .recipe-detail-content h2 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+
+    .add-cancel-favorite {
+        width: 100%; /* Le bouton prend toute la largeur pour être plus facile à cliquer */
+        margin-top: 20px;
+    }
+
+    .close-recipe-detail {
+        position: absolute; /* On fixe la croix en haut à droite pour qu'elle ne bouge pas au scroll */
+        top: 10px;
+        right: 10px;
+        margin-bottom: 0;
+        z-index: 1001;
+    }
+}
+
 
 .auth-wrapper {
     display: flex;
