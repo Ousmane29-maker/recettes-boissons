@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const showBtn = e.target.closest('.show-recipe');
     if (showBtn) {
-      
       return;
     }
   });

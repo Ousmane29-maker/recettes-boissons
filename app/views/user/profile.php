@@ -8,13 +8,17 @@
 
         <form id="profile-form" action="index.php?page=user&action=updateProfile" method="POST">
             
-            <div class="profile-row-container">
+        <div class="profile-row-container">
                 <div class="profile-row">
                     <label>Identifiant :</label>
                     <span class="view-mode"><?= htmlspecialchars($user['login'] ?? 'Non renseigné') ?></span>
                     <input type="text" name="login" id="login" class="edit-mode d-none" value="<?= htmlspecialchars($user['login'] ?? '') ?>" required>
                 </div>
-                <small id="error-login" class="error-message"></small>
+                <small id="error-login" class="error-message" style="color: red;">
+                    <?php if (isset($_GET['error']) && $_GET['error'] === 'login_taken'): ?>
+                        Ce login est déjà utilisé par un autre utilisateur.
+                    <?php endif; ?>
+                </small>
             </div>
 
             <div class="profile-row-container">
@@ -33,6 +37,27 @@
                     <input type="text" name="first_name" id="prenom" class="edit-mode d-none" value="<?= htmlspecialchars($user['first_name'] ?? '') ?>">
                 </div>
                 <small id="error-prenom" class="error-message"></small>
+            </div>
+
+            <div class="profile-row-container">
+                <div class="profile-row">
+                    <label>Sexe :</label>
+                    <span class="view-mode">
+                        <?php 
+                            if (($user['gender'] ?? '') === 'M') echo 'Homme';
+                            elseif (($user['gender'] ?? '') === 'F') echo 'Femme';
+                            else echo 'Non renseigné';
+                        ?>
+                    </span>
+                    <div class="edit-mode d-none gender-group">
+                        <label class="gender-item">
+                            <input type="radio" name="gender" value="M" <?= ($user['gender'] ?? '') === 'M' ? 'checked' : '' ?>> Homme
+                        </label>
+                        <label class="gender-item">
+                            <input type="radio" name="gender" value="F" <?= ($user['gender'] ?? '') === 'F' ? 'checked' : '' ?>> Femme
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <div class="profile-row-container">

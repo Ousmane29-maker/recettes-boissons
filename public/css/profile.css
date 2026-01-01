@@ -69,6 +69,29 @@
     text-align: center;
 }
 
+.profile-row div.edit-mode.gender-group {
+    flex: 2;
+    display: flex;
+    justify-content: flex-end; /* Aligne à droite sur Desktop */
+    gap: 20px;
+    text-align: right;
+    border: none; 
+}
+
+.gender-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+    color: #555;
+    cursor: pointer;
+    white-space: nowrap; 
+}
+
+.gender-item input[type="radio"] {
+    width: auto; 
+    margin: 0;
+}
 
 
 
@@ -92,5 +115,10 @@
         width: 100%;
         text-align: left;
         justify-content: flex-start;
+    }
+    .profile-row .gender-group {
+        justify-content: flex-start; /* Aligne à gauche sur mobile */
+        width: 100%;
+        padding-top: 5px;
     }
 }

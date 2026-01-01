@@ -124,7 +124,7 @@ class UserController extends Controller{
             $userId = $_SESSION['user_id'];
             $data = [
                 'login'       => trim($_POST['login']),
-                'password' => trim($_POST['new_password']),
+                'new_password' => trim($_POST['new_password'] ?? ''),
                 'last_name'   => trim($_POST['last_name']),
                 'first_name'  => trim($_POST['first_name']),
                 'gender'      => $_POST['gender'] ?? null,
