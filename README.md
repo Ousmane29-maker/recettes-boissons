@@ -1,12 +1,12 @@
-# 🍹 RecettesBoissons
+# RecettesBoissons
 
 Application web développée en PHP 8.2 suivant une architecture MVC propriétaire, dédiée à l'exploration intelligente et à la gestion de recettes de boissons.
 
-🌐 **Démo en ligne** : [https://recettesboissons.kesug.com](https://recettesboissons.kesug.com)
+**Démo en ligne** : [https://recettesboissons.kesug.com](https://recettesboissons.kesug.com)
 
 ---
 
-## 🎯 Objectif du Projet
+## Objectif du Projet
 
 RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle complet de développement web :
 
@@ -17,15 +17,15 @@ RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle comp
 
 ---
 
-## 🧠 Fonctionnalités Clés
+## Fonctionnalités Clés
 
-### 🌳 Navigation Hiérarchique & Breadcrumb
+### Navigation Hiérarchique & Breadcrumb
 
 - Arborescence sémantique de **239 aliments interconnectés**
 - Breadcrumb dynamique récursif (ex: Aliment > Fruit > Agrume > Orange)
 - **Héritage automatique** : affichage des recettes liées à un aliment et à l'ensemble de ses descendants
 
-### ⭐ Gestion intelligente des Favoris
+### Gestion intelligente des Favoris
 
 **Système Hybride :**
 - **Mode Invité** : Stockage via `localStorage` (persistance côté client)
@@ -33,14 +33,14 @@ RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle comp
 - **Synchronisation automatique** : Migration transparente des favoris locaux vers le compte utilisateur lors de la connexion
 - **Interface Réactive** : Ajout/Suppression via l'API Fetch (sans rechargement de page)
 
-### 🔍 Moteur de Recherche Avancé
+### Moteur de Recherche Avancé
 
 
 - Recherche dynamique par inclusion ou exclusion d'ingrédients
 - **Algorithme de Scoring** : Calcul de pertinence basé sur le taux de correspondance et la couverture de la recette
 - **Extension sémantique** : une recherche sur "Jus de fruit" inclut automatiquement toutes ses sous-catégories
 
-### 👤 Gestion du Profil & Sécurité
+### Gestion du Profil & Sécurité
 
 - Espace personnel permettant la modification complète des informations (Nom, Prénom, Ville, Sexe, etc.)
 - **Validation asynchrone** : Vérification en temps réel de l'unicité du login via AJAX
@@ -48,7 +48,7 @@ RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle comp
 
 ---
 
-## 🏗️ Architecture Technique
+## Architecture Technique
 
 ### MVC "Custom" (PHP Natif)
 
@@ -59,24 +59,24 @@ RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle comp
 
 ### Base de Données
 
-- MySQL 8.0 avec accès via PDO
+- MySQL avec accès via PDO
 - Implémentation du Pattern **Singleton** pour la gestion centralisée de la connexion
 - Protection systématique contre les injections SQL grâce aux **requêtes préparées**
 
 ---
 
-## 🛠️ Stack Technique
+## Stack Technique
 
 | Composant | Technologie |
 |-----------|-------------|
-| **Backend** | PHP 8.2 (Natif) |
-| **Frontend** | HTML5, CSS3 (Flexbox/Grid), JavaScript (Fetch API / Vanilla JS) |
-| **Base de données** | MySQL 8.0 |
+| **Backend** | PHP (Natif) |
+| **Frontend** | HTML5, CSS3, JavaScript (Fetch API / responsive design) |
+| **Base de données** | MySQL |
 | **Environnement** | XAMPP / Git |
 
 ---
 
-## 📂 Structure du Projet
+## Structure du Projet
 
 ```
 .
@@ -93,7 +93,7 @@ RecettesBoissons est un projet conçu pour démontrer la maîtrise du cycle comp
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### 1. Clonage
 
@@ -131,9 +131,10 @@ Ce script génère automatiquement les tables et importe les données initiales.
 
 ---
 
-## 👥 Équipe de Développement
+## Équipe de Développement
 
 ### Ousmane DIA — Lead Developer
+- Contact : diaousmane2908@gmail.com
 
 - Conception de l'architecture MVC globale et du Router
 - Design de la base de données
@@ -148,6 +149,6 @@ Ce script génère automatiquement les tables et importe les données initiales.
 
 ---
 
-## 📄 Licence
+## Licence
 
 Projet académique — Libre de modification et d'utilisation.

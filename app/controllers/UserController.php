@@ -1,21 +1,39 @@
 <?php
+/**
+ * Contrôleur de gestion des utilisateurs
+ *
+ * RESPONSABILITÉS :
+ * - Authentification (login / logout)
+ * - Inscription et validation
+ * - Gestion du profil utilisateur
+ * - Synchronisation des favoris (mode invité -> connecté)
+ */
 
 class UserController extends Controller{
-
+    /**
+     * Déconnecte l'utilisateur et détruit la session
+     */
     public function logout() {
         $_SESSION = array();
         session_destroy();
         $this->redirect('index.php?page=home');
     }
-   
+
+    /**
+     * Affiche la page d'inscription
+     */
     public function showRegisterPage() {
         $this->render("user/register",
         ['page_css_file' => 'register.css']
         );
     }
 
-    
-
+    /**
+     * Traite l'inscription utilisateur (AJAX)
+     * - Vérifie la disponibilité du login
+     * - Crée le compte en base
+     * - Retourne une réponse JSON
+     */
     public function subscribe() {
         header('Content-Type: application/json');
         $data = json_decode(file_get_contents('php://input'), true);
@@ -32,6 +50,9 @@ class UserController extends Controller{
         }
     }
     
+     /**
+     * Vérifie que le login n'est pas déjà utilisé
+     */
     private function validateUserAvailability($model, $login) {
         if ($model->loginExists($login)) {
             echo json_encode(['success' => false, 'message' => 'Login déjà pris', 'field' => 'login']);
@@ -39,13 +60,18 @@ class UserController extends Controller{
         }
     }
     
+     /**
+     * Envoie une réponse JSON standardisée
+     */
     private function jsonResponse(bool $success, string $message) {
         echo json_encode(['success' => $success, 'message' => $message]);
         exit;
     }
 
 
-
+    /**
+     * Affiche la page de connexion
+     */
     public function showLoginPage($params = []){
         $status = $params['success'] ?? 0;
         $this->render("user/login",
@@ -54,6 +80,9 @@ class UserController extends Controller{
         );
     }
 
+    /**
+     * Traite la connexion utilisateur (AJAX)
+     */
     public function login() {
         header('Content-Type: application/json');
         $data = json_decode(file_get_contents('php://input'), true);
@@ -79,6 +108,10 @@ class UserController extends Controller{
         }
     }
 
+     /**
+     * Synchronise les favoris locaux avec la base de données
+     * (appelé après connexion)
+     */
     public function syncFavorites() {
         header('Content-Type: application/json');
         if (!isset($_SESSION['user_id'])) {
@@ -97,6 +130,9 @@ class UserController extends Controller{
         $this->jsonResponse(true, "Synchronisation réussie.");
     }
 
+    /**
+     * Affiche la page de profil utilisateur
+     */
     public function profile() {
         if (!isset($_SESSION['user_id'])) {
             $this->redirect('index.php?page=user&action=showLoginPage');
@@ -115,6 +151,9 @@ class UserController extends Controller{
         ]);
     }
 
+    /**
+     * Met à jour les informations du profil utilisateur
+     */
     public function updateProfile() {
         if (!isset($_SESSION['user_id'])) {
             $this->redirect('index.php?page=user&action=showLoginPage');
@@ -138,8 +177,6 @@ class UserController extends Controller{
             require_once MODELS_PATH . '/UserModel.php';
             $userModel = new UserModel();
     
-            // 3. Vérification : le nouveau login n'est-il pas déjà pris par quelqu'un d'AUTRE ?
-            // On utilise la fonction isLoginAvailableForUpdate que nous avons créée plus tôt
             if (!$userModel->isLoginAvailableForUpdate($data['login'], $userId)) {
                 $this->redirect('index.php?page=user&action=profile&error=login_taken');
             }

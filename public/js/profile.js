@@ -1,3 +1,7 @@
+/**
+ * Script de gestion du profil utilisateur
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
     const profileForm = document.getElementById('profile-form');
     if (!profileForm) return;
@@ -36,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btnEditMode.classList.remove('d-none');
         editModes.forEach(el => el.classList.add('d-none'));
         editActions.classList.add('d-none');
-        // On nettoie les erreurs à l'annulation
         if(errorLogin) errorLogin.textContent = "";
     });
 

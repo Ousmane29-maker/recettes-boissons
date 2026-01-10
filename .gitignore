@@ -1,2 +1,5 @@
 # Ignore the database configuration
 config/database.php
+
+# macOS
+.DS_Store

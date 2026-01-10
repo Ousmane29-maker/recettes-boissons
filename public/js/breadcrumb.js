@@ -1,3 +1,7 @@
+/**
+ * Script de gestion dynamique des breadcrumbs dans RecettesBoissons
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
   initBreadcrumbToggles();
 });
@@ -17,7 +21,10 @@ function initBreadcrumbToggles() {
 }
 
 
-
+/**
+ * Ouvre ou ferme les sous-catégories associées à un bouton.
+ * @param {HTMLElement} button - Bouton cliqué
+ */
 function toggleSubCategories(button) {
   const foodId = button.dataset.foodId;
   const currentPath = button.dataset.path;
@@ -32,12 +39,26 @@ function toggleSubCategories(button) {
   loadSubCategories(foodId, currentPath, container, icon);
 }
 
+
+/**
+ * Ferme le conteneur des sous-catégories et réinitialise l'icône.
+ * @param {HTMLElement} container - Conteneur des sous-catégories
+ * @param {HTMLElement} icon - Icône toggle associée
+ */
 function closeSubCategories(container, icon) {
   container.style.display = 'none';
   container.innerHTML = '';
   icon.textContent = '▼';
 }
 
+
+/**
+ * Charge les sous-catégories via AJAX et les affiche.
+ * @param {number} foodId - ID de l'aliment
+ * @param {string} currentPath - Chemin breadcrumb courant
+ * @param {HTMLElement} container - Conteneur où afficher les sous-catégories
+ * @param {HTMLElement} icon - Icône toggle associée
+ */
 function loadSubCategories(foodId, currentPath, container, icon) {
   icon.textContent = '⏳';
 
@@ -53,6 +74,14 @@ function loadSubCategories(foodId, currentPath, container, icon) {
     });
 }
 
+
+/**
+ * Rendu HTML des sous-catégories
+ * @param {Object} data - Objet JSON renvoyé par le serveur
+ * @param {string} currentPath - Chemin breadcrumb courant
+ * @param {HTMLElement} container - Conteneur où afficher les sous-catégories
+ * @param {HTMLElement} icon - Icône toggle associée
+ */
 function renderSubCategories(data, currentPath, container, icon) {
   let html = '';
 

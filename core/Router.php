@@ -5,7 +5,7 @@
  * 
  * PRINCIPE :
  * URL : index.php?page=recipe&action=detail&id=5
- * → Appelle RecipeController->detail(5)
+ * -> Appelle RecipeController->detail(5)
  */
 
 class Router {
@@ -95,7 +95,6 @@ class Router {
     
     /**
      * Gère les erreurs et affiche une page d'erreur
-     * 
      * @param Exception $e L'exception levée
      */
     private function handleError($e) {

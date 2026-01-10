@@ -117,7 +117,7 @@ public function getRecipesByIds(array $recipeIds): array {
  * Construit le breadcrumb à partir d'un tableau d'IDs
  * Le chemin est DÉJÀ connu (passé par l'utilisateur)
  * 
- * @param array $pathArray [239, 8, 15, 25] → [Aliment, Fruit, Agrume, Orange]
+ * @param array $pathArray [239, 8, 15, 25] -> [Aliment, Fruit, Agrume, Orange]
  * @return array [['id' => 239, 'name' => 'Aliment'], ...]
  */
 public function getBreadcrumbFromPath($pathArray) {
@@ -196,7 +196,6 @@ public function getAllDescendants($foodId) {
  * Récupère les recettes contenant au moins un des aliments donnés
  */
 public function getRecipesByFoods($foodIds) {
-    // Si le tableau est vide, retourner un tableau vide
     if (empty($foodIds)) {
         return [];
     }
@@ -234,6 +233,11 @@ public function getFoodById($foodId) {
 }
     
 
+/**
+ * Récupère toutes les recettes favorites d'un utilisateur
+ * @param int $userId
+ * @return array Tableau associatif des recettes
+ */
 public function getFavoritesByUserId($userId) {
     $sql = "SELECT r.* 
             FROM RECIPE r
@@ -246,6 +250,13 @@ public function getFavoritesByUserId($userId) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+
+/**
+ * Suggère des aliments dont le nom commence par le préfixe
+ * @param string $prefix
+ * @param int $limit Nombre max de suggestions
+ * @return array Liste d'aliments [{id, name}, ...]
+*/
 public function suggestIngredientsByPrefix(string $prefix, int $limit = 10): array
 {
         $sql = "SELECT food_id AS id, food_name AS name

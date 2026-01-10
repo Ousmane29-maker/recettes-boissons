@@ -1,3 +1,17 @@
+/**
+ * Script de gestion de l'inscription utilisateur
+ *
+ * Fonctionnalités :
+ * - Validation des champs côté client (login, password, email, etc.)
+ * - Affichage des messages d'erreur en temps réel
+ * - Gestion de l'envoi du formulaire via fetch vers le serveur
+ * - Traitement des erreurs serveur (ex: login déjà utilisé)
+ */
+
+
+/**
+ * Retourne une fonction qui valide une valeur par regex et retourne un message si invalide
+ */
 const matchesRegex = (regex, msg) => (val) => (!val) ? "" : (regex.test(val) ? "" : msg);
 
 const rules = {
@@ -67,6 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
 });
 
+/**
+ * Gestion de la soumission du formulaire : vérifie tous les champs avant envoi
+ */
 async function handleFormSubmit(e) {
     e.preventDefault();
     const form = e.target;
@@ -83,6 +100,10 @@ async function handleFormSubmit(e) {
     }
 }
 
+
+/**
+ * Envoi les données du formulaire au serveur via fetch
+ */
 async function sendData(form) {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());

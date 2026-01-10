@@ -1,7 +1,21 @@
 <?php
+/**
+ * Contrôleur pour la gestion des favoris
+ */
 
 class favoriteController extends Controller{
 
+     /**
+     * Ajoute ou retire une recette des favoris pour l'utilisateur connecté
+     *
+     * Flux :
+     * 1. Vérifie que l'utilisateur est connecté
+     * 2. Récupère l'ID de recette depuis GET
+     * 3. Vérifie si la recette est déjà favorite
+     *    - Si oui, supprime le favori
+     *    - Sinon, ajoute le favori
+     * 4. Renvoie un JSON avec le nouveau statut et un message
+     */
     public function toggle() {
         header('Content-Type: application/json');
         try {
@@ -37,6 +51,15 @@ class favoriteController extends Controller{
         exit;
     }
 
+
+    /**
+     * Affiche la liste des recettes favorites
+     * @param array $params Paramètres passés depuis la route
+     * Flux :
+     * - Si l'utilisateur est connecté, récupère ses favoris depuis la BDD
+     * - Sinon (mode invité), récupère les recettes via les IDs passés dans l'URL
+     * - Rend la vue 'recipe/recipes' avec les données et le flag isFavoritePage
+     */
     public function list($params = []) {
         require_once MODELS_PATH . '/RecipeModel.php';
         $recipeModel = new RecipeModel();

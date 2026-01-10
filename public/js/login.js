@@ -1,3 +1,7 @@
+/**
+ * Script de gestion de la connexion utilisateur et synchronisation des favoris
+ */
+
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
 

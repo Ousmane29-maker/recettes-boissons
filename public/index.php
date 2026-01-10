@@ -31,11 +31,8 @@ require_once CORE_PATH . '/Router.php';
 
 // Lancer le Router
 try {
-    // Créer une instance du Router
-    $router = new Router();
-    
-    // Lancer l'analyse de l'URL et l'exécution du controller
-    $router->run();
+    $router = new Router(); 
+    $router->run(); // coeur de l'application : appelle le bon controller et action
     
 } catch (Exception $e) {
     if (DEBUG) {

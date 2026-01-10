@@ -1,13 +1,28 @@
 <?php
 
-require_once __DIR__ . '/data/Donnees.inc.php';
-require_once __DIR__ . '/core/Database.php';
+// Fichier: install.php
+// Script d'installation de la base de données pour l'application RecettesBoissons
+// Crée les tables, insère les données initiales et établit les relations
+
+require_once __DIR__ . '/data/Donnees.inc.php'; // Données initiales : aliments et recettes
+require_once __DIR__ . '/core/Database.php'; // Classe Database pour la connexion PDO
+
+/**
+ * Insère un aliment dans la table FOOD
+ *
+ * @param PDO $pdo Objet PDO pour la connexion
+ * @param string $foodName Nom de l'aliment
+ * @return int ID généré pour l'aliment
+ */
 function insertFood(PDO $pdo, string $foodName): int {
     $stmt = $pdo->prepare("INSERT INTO FOOD (food_name) VALUES (:food_name)");
     $stmt->execute([':food_name' => $foodName]);
     return (int)$pdo->lastInsertId();
 }
 
+/**
+ * Crée une relation aliment -> sous-catégorie
+ */
 function insertSubFood(PDO $pdo, int $foodId, int $subFoodId): void {
     $stmt = $pdo->prepare("
         INSERT INTO FOOD_SUB_CATEGORY (food_id, sub_food_id)
@@ -20,6 +35,10 @@ function insertSubFood(PDO $pdo, int $foodId, int $subFoodId): void {
     ]);
 }
 
+
+/**
+ * Crée une relation aliment -> super-catégorie
+ */
 function insertSuperFood(PDO $pdo, int $foodId, int $superFoodId): void {
     $stmt = $pdo->prepare("
         INSERT INTO FOOD_SUPER_CATEGORY (food_id, super_food_id)
@@ -32,6 +51,13 @@ function insertSuperFood(PDO $pdo, int $foodId, int $superFoodId): void {
     ]);
 }
 
+/**
+ * Insère une recette dans la table RECIPE
+ *
+ * @param PDO $pdo Objet PDO pour la connexion
+ * @param array $recipeData Données de la recette (title, ingredients, preparation, photo)
+ * @return int ID généré pour la recette
+ */
 function insertRecipe(PDO $pdo, array $recipeData): int {
     $stmt = $pdo->prepare("
         INSERT INTO RECIPE (title, ingredients, preparation, photo)
@@ -48,20 +74,23 @@ function insertRecipe(PDO $pdo, array $recipeData): int {
     return (int)$pdo->lastInsertId();
 }
 
+/**
+ * Génère un nom de fichier photo à partir du titre de la recette
+ * Transforme en minuscules, remplace espaces par underscores, supprime accents/caractères spéciaux
+ */
 function generatePhotoName(string $title): string {
     $cleanString = stripslashes($title);
-    // 1. Enlever les accents et les caractères non-ASCII
-    $cleanString = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $cleanString);
-    // 3. Suppression des caractères spéciaux
-    $cleanString = preg_replace('/[^a-zA-Z0-9\s]+/', '', $cleanString);
-    // 4. Conversion en minuscules
+    $cleanString = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $cleanString); // Supprime accents
+    $cleanString = preg_replace('/[^a-zA-Z0-9\s]+/', '', $cleanString); // Supprime caractères spéciaux
     $cleanString = strtolower($cleanString);
-    // 5. Remplacement des espaces par des underscores
     $cleanString = str_replace(' ', '_', $cleanString);
     return ucfirst($cleanString) . '.jpg';
 }
 
 
+/**
+ * Lie une recette à un aliment (table RECIPE_FOOD)
+ */
 function linkRecipeToFood(PDO $pdo, int $recipeId, int $foodId): void {
     $stmt = $pdo->prepare("
         INSERT INTO RECIPE_FOOD (recipe_id, food_id)
@@ -74,12 +103,13 @@ function linkRecipeToFood(PDO $pdo, int $recipeId, int $foodId): void {
     ]);
 }
 
+// Début de l'installation
 try {
     echo " Début de l'installation de la base de données... <br> <br>";
     
     $pdo = Database::getConnection();
      
-    // Delete tables if they exist in the correct order
+    // Suppression des tables existantes (dans le bon ordre pour respecter les FK)
     $pdo->exec("DROP TABLE IF EXISTS FAVORITE_RECIPE");
     $pdo->exec("DROP TABLE IF EXISTS USER_ADDRESS");
     $pdo->exec("DROP TABLE IF EXISTS RECIPE_FOOD");
@@ -89,8 +119,7 @@ try {
     $pdo->exec("DROP TABLE IF EXISTS RECIPE");
     $pdo->exec("DROP TABLE IF EXISTS FOOD");
    
-    
-    // 1. Table RECIPE
+    // Création des tables
     $pdo->exec("
         CREATE TABLE RECIPE (
             recipe_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -101,7 +130,6 @@ try {
         )");
     echo "Table RECIPE créée avec succès. <br>";
     
-    // 2. Table FOOD
     $pdo->exec("
         CREATE TABLE FOOD (
             food_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -109,7 +137,6 @@ try {
         )");
      echo "Table FOOD créée avec succès. <br>";   
     
-    // 3. Table FOOD_SUPER_CATEGORY
     $pdo->exec("
         CREATE TABLE FOOD_SUPER_CATEGORY (
             food_id INT NOT NULL,
@@ -120,7 +147,6 @@ try {
         )");
     echo "Table FOOD_SUPER_CATEGORY créée avec succès.\n";
 
-    // 4. Table FOOD_SUB_CATEGORY
     $pdo->exec("
         CREATE TABLE FOOD_SUB_CATEGORY (
             food_id INT NOT NULL,
@@ -131,7 +157,6 @@ try {
         )");
     echo "Table FOOD_SUB_CATEGORY créée avec succès. <br>";
 
-    // 5. Table RECIPE_FOOD
     $pdo->exec("
         CREATE TABLE RECIPE_FOOD (
             recipe_id INT NOT NULL,
@@ -142,8 +167,6 @@ try {
         )");
     echo "Table RECIPE_FOOD créée avec succès. <br>";
     
-
-    // 6. Table USER
     $pdo->exec("
         CREATE TABLE USER (
             user_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -158,7 +181,6 @@ try {
         )");
     echo "Table USER créée avec succès.\n";   
     
-    // 7. Table USER_ADDRESS
     $pdo->exec("
         CREATE TABLE USER_ADDRESS (
             user_id INT PRIMARY KEY,
@@ -169,7 +191,6 @@ try {
         )");
     echo "Table USER_ADDRESS créée avec succès. <br>";   
     
-    // 8. Table FAVORITE_RECIPE
     $pdo->exec("
         CREATE TABLE FAVORITE_RECIPE (
             user_id INT NOT NULL,
@@ -183,21 +204,21 @@ try {
 
     
 
-    //Insert data on Donnees.inc.php 
+    // Insertion des données initiales depuis Donnees.inc.php
 
-    // Insert Foods
+    // Insertion des aliments
     $foodNamesToInsert = array_keys($Hierarchie);
-    $foodMap = []; // <-- Initialisation de la Map FoodName => FoodId
+    $foodMap = []; // Map: nom d'aliment => ID
     foreach ($foodNamesToInsert as $foodName) {
         $cleanedFoodName = stripslashes($foodName);
-        $foodId = insertFood($pdo, $cleanedFoodName); // <-- Insertion et récupération de l'ID
-        $foodMap[$cleanedFoodName] = $foodId; // <-- Stockage de l'ID dans la Map
+        $foodId = insertFood($pdo, $cleanedFoodName); 
+        $foodMap[$cleanedFoodName] = $foodId; 
     }
 
-   
+    // Création des relations super/sub catégories
     foreach($Hierarchie as $foodName => $structure){
         $foodId = $foodMap[stripslashes($foodName)];
-        // Insert Super Categories
+        // Relations super-catégories
         if (isset($structure['super-categorie'])) {
             foreach ($structure['super-categorie'] as $superCategoryName) {
                 $superCategoryId = $foodMap[stripslashes($superCategoryName)] ;
@@ -207,7 +228,7 @@ try {
             }
         }
 
-        // Insert Sub Categories
+        // Relations sous-catégories
         if (isset($structure['sous-categorie'])) {
             foreach ($structure['sous-categorie'] as $subCategoryName) {
                 $subCategoryId = $foodMap[stripslashes($subCategoryName)];
@@ -221,9 +242,8 @@ try {
 
     
 
-    // Insert Recipe
+    // Insertion des recettes et liaison avec les aliments
     foreach ($Recettes as $Recette) {
-        // Prepare recipe data
         $recipeData = [
             'title'       => stripslashes($Recette['titre']),
             'ingredients' => stripslashes($Recette['ingredients']),
@@ -231,12 +251,9 @@ try {
             'photo'       => generatePhotoName($Recette['titre'])
         ];
     
-        // Insert recipe and get its ID
         $recipeId = insertRecipe($pdo, $recipeData);
         
-    
-        // Link foods to recipe
-        $uniqueFoodNames = array_unique($Recette['index']) ; // Pour éviter les doublons
+        $uniqueFoodNames = array_unique($Recette['index']) ;
         foreach ($uniqueFoodNames as $foodName) {
             $foodId = $foodMap[stripslashes($foodName)] ?? null;
             if ($foodId !== null) {
@@ -250,6 +267,7 @@ try {
     
 
 } catch (PDOException $e) {
+    // Gestion des erreurs : affiche l'erreur et termine le script
     echo "ERREUR lors de l'installation: " . $e->getMessage() . "\n";
     exit(1);
 }

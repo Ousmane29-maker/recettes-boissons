@@ -16,8 +16,6 @@ class HomeController extends Controller {
      * 1. Récupérer quelques recettes populaires (ou aléatoires)
      * 2. Récupérer les statistiques (nombre de recettes, etc.)
      * 3. Passer les données à la vue
-     * 
-     * URL : index.php ou index.php?page=home&action=index
      */
     public function index() {
         //Préparer les données pour la vue
@@ -32,7 +30,6 @@ class HomeController extends Controller {
         $recipeModel = new RecipeModel(); 
         $popularRecipes = $recipeModel->getPopularRecipes($requiredTitles);
         
-        // ... (Logique pour les statistiques) 
         $stats = [
             'total_recipes' => 250,
             'total_ingredients' => 150, 

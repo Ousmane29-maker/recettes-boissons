@@ -10,7 +10,7 @@ $isFavorite = $isFavorite ?? false;
             $photo_path = PHOTOS_PATH . $recipe['photo'];
             $exists = file_exists($photo_path);
             ?>
-            <img src="<?= $exists ? $photo_path : 'https://placehold.co/500x300?text=...' ?>" alt="Photo">
+            <img src="<?= $exists ? $photo_path : 'https://placehold.co/500x300?text=...' ?>" alt="Photo"> <!-- Mieux vaut utilier une image,  en production -->
         </div>
     <div>
 

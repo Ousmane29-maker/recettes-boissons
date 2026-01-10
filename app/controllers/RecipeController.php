@@ -68,7 +68,6 @@ class RecipeController extends Controller{
         require_once MODELS_PATH . '/RecipeModel.php';
         $recipeModel = new RecipeModel();
         
-        // Récupérer le food_id depuis la requête AJAX
         $foodId = $params['food_id'] ?? null;
         if (!$foodId) {
             // Erreur : pas de food_id fourni
@@ -82,7 +81,6 @@ class RecipeController extends Controller{
         
         // Récupérer les sous-catégories depuis le Model
         $subCategories = $recipeModel->getSubCategories($foodId);
-        // Retourner en JSON
         header('Content-Type: application/json');
         echo json_encode([
             'success' => true,
@@ -115,7 +113,7 @@ class RecipeController extends Controller{
         }
         $this->renderPartial('recipe/recipeDetail', [
             'recipe' => $recipe,
-            'isFavorite' => $isFavorite // On passe la variable à la vue
+            'isFavorite' => $isFavorite
         ]);
     }
 }
